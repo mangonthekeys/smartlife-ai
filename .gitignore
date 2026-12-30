@@ -1,0 +1,7 @@
+esp32/*/config.h
+pi/receiver_events.sqlite3
+__pycache__/
+*.py[cod]
+.gradle/
+android/**/build/
+android/local.properties
