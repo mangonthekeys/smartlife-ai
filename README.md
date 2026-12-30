@@ -8,7 +8,7 @@ Google Routes API → Raspberry Pi server → Wi-Fi ESP32 LoRa transmitter
                                       └──────── Wi-Fi ────────┘
 ```
 
-So like. The phone app displays each received JSON line and forwards it over HTTPS. The receiver can also upload the same event directly over Wi-Fi. The server deduplicates both copies by receiver ID and packet ID. The USB serial output remains usable even when the receiver has no Wi-Fi. Or so I'm told how it hould work atleast ;-;
+So. The phone app displays each received JSON line and forwards it over HTTPS. The receiver can also upload the same event directly over Wi-Fi. The server deduplicates both copies by receiver ID and packet ID. The USB serial output remains usable even when the receiver has no Wi-Fi. Or so I'm told how it hould work atleast ;-;
 
 ## 1. Start the central server
 
@@ -20,7 +20,8 @@ On the Raspberry Pi or any server, configure Python 3 and copy `pi/.env.example`
 
 Load the environment and start the API:
 
-```sh
+```
+sh
 set -a
 . ./.env
 set +a

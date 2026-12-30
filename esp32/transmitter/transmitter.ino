@@ -5,15 +5,15 @@
 
 #include "config.h"
 
-constexpr int LORA_SCK = 18;
-constexpr int LORA_MISO = 19;
-constexpr int LORA_MOSI = 23;
-constexpr int LORA_SS = 5;
-constexpr int LORA_RST = 14;
-constexpr int LORA_DIO0 = 2;
-constexpr long LORA_FREQUENCY = 866E6;
-constexpr uint32_t FETCH_INTERVAL_MS = 15000;
-constexpr size_t MAX_LORA_PACKET_BYTES = 220;
+constexpr int LORA_SCK = 18; // GPIO18
+constexpr int LORA_MISO = 19; // GPIO19
+constexpr int LORA_MOSI = 23; // GPIO23
+constexpr int LORA_SS = 5; // GPIO5
+constexpr int LORA_RST = 14; // GPIO14
+constexpr int LORA_DIO0 = 2; // GPIO2
+constexpr long LORA_FREQUENCY = 866E6; // 866 MHz for Europe, 915 MHz for North America, 433 MHz for Asia
+constexpr uint32_t FETCH_INTERVAL_MS = 15000; // Interval between fetching traffic packets from the server in milliseconds
+constexpr size_t MAX_LORA_PACKET_BYTES = 220; // Maximum LoRa packet size in bytes (Arduino LoRa library supports up to 255 bytes, but we limit it to 220 for safety)
 
 String lastSentPacket;
 uint32_t lastFetchAt = 0;
@@ -29,7 +29,7 @@ bool connectWiFi(uint32_t timeoutMs) {
     delay(250);
   }
   return WiFi.status() == WL_CONNECTED;
-}
+} // Attempt to connect to Wi-Fi with a specified timeout. Returns true if connected, false otherwise.
 
 bool fetchTrafficPacket(String &packet) {
   if (!connectWiFi(10000)) {
@@ -89,7 +89,7 @@ void setup() {
   LoRa.setTxPower(14);
   LoRa.enableCrc();
   Serial.println("LoRa transmitter ready");
-}
+} // init the LoRa w/ specified params. and print a message that the LoRa tramitter is up.
 
 void loop() {
   if (static_cast<uint32_t>(millis() - lastFetchAt) < FETCH_INTERVAL_MS) {
